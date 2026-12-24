@@ -533,10 +533,12 @@ class SourceRefreshService:
                 )
                 or task.graph_version != graph.version
             )
-            context = BackgroundIntentService(self.runtime)._context(
-                task=request.task,
-                session_id=request.session_id,
-            )
+            with self.runtime.transactions.read_transaction() as transaction:
+                context = BackgroundIntentService(self.runtime)._context(
+                    task=request.task,
+                    session_id=request.session_id,
+                    transaction=transaction,
+                )
             # All visible intent cases are conservative blockers: a source-level change
             # may affect a requirement that task keyword matching would fail to retrieve.
             cases = [

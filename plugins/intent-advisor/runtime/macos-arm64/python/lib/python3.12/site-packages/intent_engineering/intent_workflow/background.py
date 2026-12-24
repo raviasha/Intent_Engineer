@@ -40,6 +40,11 @@ from intent_engineering.intent_workflow.background_models import (
     BackgroundSubmission,
 )
 from intent_engineering.intent_workflow.conversation import ConversationCapture
+from intent_engineering.intent_workflow.scope_review import (
+    foundation_nodes,
+    read_changes,
+    review_scope,
+)
 from intent_engineering.storage.executor import LocalChangeSetExecutor
 from intent_engineering.storage.transaction import LocalTransaction
 from intent_engineering.validation import validate_canonical_snapshot
@@ -150,7 +155,7 @@ class BackgroundIntentService:
                 {"background_config": config_file, "checkpoints": checkpoints}
             ) as transaction:
                 self._validate_state(transaction)
-                return self._context(task=task, session_id=session_id)
+                return self._context(task=task, session_id=session_id, transaction=transaction)
         finally:
             config_file.close()
             checkpoints.close()
@@ -172,7 +177,26 @@ class BackgroundIntentService:
         if not validate_canonical_snapshot(canonical).valid:
             raise ValueError("canonical intent state is invalid")
 
-    def _context(self, *, task: str, session_id: str) -> dict[str, Any]:
+    def _scope(
+        self, transaction: LocalTransaction, principals: frozenset[str], target: str | None = None
+    ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        effects = {
+            e.id: effect
+            for e in self._events(principals)
+            if (effect := self._content(e).get("scope_effect"))
+        }
+        return review_scope(
+            self.runtime.graph_store.load(),
+            transaction.read_optional("history") or b"",
+            self.runtime.evidence(),
+            principals,
+            effects,
+            target=target,
+        )
+
+    def _context(
+        self, *, transaction: LocalTransaction, task: str, session_id: str
+    ) -> dict[str, Any]:
         from intent_engineering.cli.intent_workflow import _principals, _snapshot_config
 
         if not task or len(task) > 16384 or not session_id or len(session_id) > 512:
@@ -239,6 +263,7 @@ class BackgroundIntentService:
         ]
         return {
             "graph_version": graph.version,
+            "scope_review": self._scope(transaction, principals)[0],
             "context": pack.model_dump(mode="json"),
             "questions": questions[-16:],
             "answers": answers[-64:],
@@ -268,16 +293,27 @@ class BackgroundIntentService:
                 config, _ = _snapshot_config(self.runtime)
                 principals = _principals(self.runtime, config)
                 self._validate_state(transaction)
-                return self._submit(submission, principals, config.local_actor)
+                result = self._submit(submission, principals, config.local_actor, transaction)
+                if submission.scope_effect:
+                    _, alert = self._scope(transaction, principals, result["evidence_ref"])
+                    if alert:
+                        result["scope_alert"] = alert
+                return result
         finally:
             config_file.close()
             checkpoints.close()
 
     def _submit(
-        self, draft: BackgroundSubmission, principals: frozenset[str], local_actor: str
+        self,
+        draft: BackgroundSubmission,
+        principals: frozenset[str],
+        local_actor: str,
+        transaction: LocalTransaction,
     ) -> dict[str, Any]:
         locator = "background:" + _digest([draft.session_id, draft.turn_id])
         material = draft.model_dump(mode="json")
+        if draft.scope_effect is None:
+            material.pop("scope_effect")  # Preserve pre-scope turn identity and exact retries.
         for event in self._events(principals):
             if event.external_object_id == locator:
                 if self._content(event)["submission"] != material:
@@ -363,6 +399,29 @@ class BackgroundIntentService:
             if any(nodes[r].created_by != ACTOR for r in case.affected_refs if r in nodes):
                 raise ValueError("preserve external positions as an unresolved disagreement")
             resolving.append((case, answer.resolution))
+        if any(n.id in nodes for n in draft.nodes):
+            roots, _ = foundation_nodes(
+                graph, read_changes(transaction.read_optional("history") or b"")
+            )
+            protected = {n.id for n in roots}
+            reviewed = {
+                ref
+                for case, resolution in resolving
+                if resolution == "revise_intent"
+                for ref in case.affected_refs
+            }
+            for assertion in draft.nodes:
+                if assertion.id in protected and (
+                    assertion.id not in reviewed
+                    or assertion.source_mode != SourceMode.EXPLICIT
+                    or not any(
+                        a.resolution == "revise_intent"
+                        and assertion.id in questions[a.question_ref]["relevant_node_ids"]
+                        and assertion.revision_quote == a.quote
+                        for a in draft.answers
+                    )
+                ):
+                    raise ValueError("foundation revision requires a quoted answer to its conflict")
         resolving_ids = {c.id for c, _ in resolving}
         semantic = bool(
             draft.nodes or draft.edges or draft.classification == "conflicting" or resolving

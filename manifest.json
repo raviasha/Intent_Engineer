@@ -1,10 +1,10 @@
 {
   ".codex-plugin/plugin.json": {
-    "sha256": "20ae49835bbeddda4bf7aa3de8bb3b34bbee7e2316836ff71574d13a2ecd4e2e",
+    "sha256": "fb6323f5903866bff38d713f32fdc95a2173f247a953d5db7643aebe1cf05547",
     "executable": 0
   },
   ".mcp.json": {
-    "sha256": "4f5fddf087484e6715b3cafbec8e5b62b8e2c3db0dfe72ec00bf3b1e514ac910",
+    "sha256": "023b229e21403c2bccb7e9f418f8dc06193c67f1dc996df5721388f3a711d1a1",
     "executable": 0
   },
   "LICENSE": {
@@ -16,7 +16,7 @@
     "executable": 0
   },
   "distribution.json": {
-    "sha256": "3811577b9667e3af6c85273705818be319c7fd0af5d5376e789ca0b8d829910b",
+    "sha256": "f0654c99f71b2b6fc19687755deac7fa45a0555c79f3eeb7d983bb18b296ef98",
     "executable": 0
   },
   "hooks/hooks.json": {
@@ -5648,11 +5648,11 @@
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/cli/background.py": {
-    "sha256": "3dc718dedd8cc6fc75aa3ef09179e1bfe06d42dfe02b7ef4d1dbb33af0857b8b",
+    "sha256": "73ee7dff23645519aad6d672dec20c7d81aff007ddb118bd9d99801edb973a0a",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/cli/background_onboarding.py": {
-    "sha256": "1f4025077ee8a22307c9a85f3eafe1b4a7a8105e1860aafaaeec794479a35f51",
+    "sha256": "f59bacb26bb53fb9d780ed22735c148f78c88fe23a7327d717f7c30be4cc8245",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/cli/background_sources.py": {
@@ -5884,7 +5884,7 @@
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/agent_host/advisory.py": {
-    "sha256": "bce70c5ac8b939e92f34286602904d40d61c13c0de26db0a2e20d2c22578ecad",
+    "sha256": "3cc1981a7460dd1a34acd53ec024b31ba2465a267331a4e83a9959b1d76e5250",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/agent_host/base.py": {
@@ -5920,7 +5920,7 @@
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/background.py": {
-    "sha256": "20941ae6eb85dccdc7b4f113770c982b7f8df8313d27965b2828c37c31c3e229",
+    "sha256": "c9f44beabc9b4f4a05cbf065166e31fd721ae21b8430d48e5d6a93d67e844547",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/intent_workflow.py": {
@@ -5940,7 +5940,7 @@
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/server.py": {
-    "sha256": "377f6ae4c399b6fc2ea6ec784fecec83c1963960414e38f3ac895871a5034d57",
+    "sha256": "63d6280ad980a0c667a1ce0e28a1715b314746b27f24be5c61ce0b6611140115",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/tools.py": {
@@ -5968,11 +5968,11 @@
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background.py": {
-    "sha256": "5bd5c09116a55eaee9a18719892143e816a2c9b909f3831b13405ca4981990b8",
+    "sha256": "5c009df98c6a6a5022aba9942d7acc995d2010455252ee41685c9dfabd9f3eb9",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background_models.py": {
-    "sha256": "efee58127ede5a7d6dcae09d5e1fefe2f9344e61417d5f3397dd8a0c63533922",
+    "sha256": "5d19b258ba6952d411d14248c51996b02935d71755a1139e0444b2358b12d351",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background_sources.py": {
@@ -6075,12 +6075,16 @@
     "sha256": "85cd854b5036722d20f6a7389620a71c6db7b97082a0371b8741bfed7a28fdc2",
     "executable": 0
   },
+  "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/scope_review.py": {
+    "sha256": "20ca249ef5f13ae97dc96305b0232e3d15d7a243bf5a92ec572891d12d91d37a",
+    "executable": 0
+  },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/setup_presentation.py": {
     "sha256": "154f6597f9c0befa62d6b43617e4351b6ea3e54cdf8f2c9c4e9f7660cf963c83",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/source_refresh.py": {
-    "sha256": "09670e2654aeece26cdc8e9d257c5dc7e4e75f593f576b9d6c030ab1e8a78549",
+    "sha256": "4742ba7c012dbb57381cf4cdaff43b107053eb0e6a4c0f88ffedf0a62cdd1601",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering/mutations/__init__.py": {
@@ -6320,11 +6324,11 @@
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/METADATA": {
-    "sha256": "cd4033a7cab2d311aa9c2baab5ea81dede0157d6fd31f1861e81cfdacf2dafe5",
+    "sha256": "2c2a943d51a33224c8f5252f18e67b2ab2c782f8b4b228d514c09573e3852cff",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/RECORD": {
-    "sha256": "3081175b15e7d34c2b9dc30995b1d9c9978e3b7a003cb48799c031718448cad7",
+    "sha256": "61fc7c2b688da75270289a55f944472444538f5665960c3b513c8d60fa40f752",
     "executable": 0
   },
   "runtime/linux-x86_64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/REQUESTED": {
@@ -21788,11 +21792,11 @@
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/cli/background.py": {
-    "sha256": "3dc718dedd8cc6fc75aa3ef09179e1bfe06d42dfe02b7ef4d1dbb33af0857b8b",
+    "sha256": "73ee7dff23645519aad6d672dec20c7d81aff007ddb118bd9d99801edb973a0a",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/cli/background_onboarding.py": {
-    "sha256": "1f4025077ee8a22307c9a85f3eafe1b4a7a8105e1860aafaaeec794479a35f51",
+    "sha256": "f59bacb26bb53fb9d780ed22735c148f78c88fe23a7327d717f7c30be4cc8245",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/cli/background_sources.py": {
@@ -22024,7 +22028,7 @@
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/integrations/agent_host/advisory.py": {
-    "sha256": "bce70c5ac8b939e92f34286602904d40d61c13c0de26db0a2e20d2c22578ecad",
+    "sha256": "3cc1981a7460dd1a34acd53ec024b31ba2465a267331a4e83a9959b1d76e5250",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/integrations/agent_host/base.py": {
@@ -22060,7 +22064,7 @@
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/background.py": {
-    "sha256": "20941ae6eb85dccdc7b4f113770c982b7f8df8313d27965b2828c37c31c3e229",
+    "sha256": "c9f44beabc9b4f4a05cbf065166e31fd721ae21b8430d48e5d6a93d67e844547",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/intent_workflow.py": {
@@ -22080,7 +22084,7 @@
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/server.py": {
-    "sha256": "377f6ae4c399b6fc2ea6ec784fecec83c1963960414e38f3ac895871a5034d57",
+    "sha256": "63d6280ad980a0c667a1ce0e28a1715b314746b27f24be5c61ce0b6611140115",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/tools.py": {
@@ -22108,11 +22112,11 @@
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background.py": {
-    "sha256": "5bd5c09116a55eaee9a18719892143e816a2c9b909f3831b13405ca4981990b8",
+    "sha256": "5c009df98c6a6a5022aba9942d7acc995d2010455252ee41685c9dfabd9f3eb9",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background_models.py": {
-    "sha256": "efee58127ede5a7d6dcae09d5e1fefe2f9344e61417d5f3397dd8a0c63533922",
+    "sha256": "5d19b258ba6952d411d14248c51996b02935d71755a1139e0444b2358b12d351",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background_sources.py": {
@@ -22215,12 +22219,16 @@
     "sha256": "85cd854b5036722d20f6a7389620a71c6db7b97082a0371b8741bfed7a28fdc2",
     "executable": 0
   },
+  "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/scope_review.py": {
+    "sha256": "20ca249ef5f13ae97dc96305b0232e3d15d7a243bf5a92ec572891d12d91d37a",
+    "executable": 0
+  },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/setup_presentation.py": {
     "sha256": "154f6597f9c0befa62d6b43617e4351b6ea3e54cdf8f2c9c4e9f7660cf963c83",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/source_refresh.py": {
-    "sha256": "09670e2654aeece26cdc8e9d257c5dc7e4e75f593f576b9d6c030ab1e8a78549",
+    "sha256": "4742ba7c012dbb57381cf4cdaff43b107053eb0e6a4c0f88ffedf0a62cdd1601",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering/mutations/__init__.py": {
@@ -22460,11 +22468,11 @@
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/METADATA": {
-    "sha256": "cd4033a7cab2d311aa9c2baab5ea81dede0157d6fd31f1861e81cfdacf2dafe5",
+    "sha256": "2c2a943d51a33224c8f5252f18e67b2ab2c782f8b4b228d514c09573e3852cff",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/RECORD": {
-    "sha256": "3c67deb220da8e6c8062cdf73f8571fd304adcaea4e326edc2f47469eb204108",
+    "sha256": "f7ec68b2bd7bfeb0a9841496d3089bec279c95d469da68c92cbd8885886e798c",
     "executable": 0
   },
   "runtime/macos-arm64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/REQUESTED": {
@@ -36516,7 +36524,7 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/cryptography/hazmat/bindings/_rust.abi3.so": {
-    "sha256": "1630cad4048b4a3b609476ea54d3d7d59861e42163c18554bd0d4ca824de53b3",
+    "sha256": "792beb9eb1659eb7609c27676fb72fa39fa2aad0de6347c95b1a317c92858399",
     "executable": 1
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/cryptography/hazmat/bindings/openssl/__init__.py": {
@@ -36792,7 +36800,7 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/cryptography-50.0.1.dist-info/RECORD": {
-    "sha256": "a2328a579e3e371df79d4dac40601f8f993289549ce4e09b69d15857f7e49aa6",
+    "sha256": "9c769620cdcdf9c688dc048cfe41872c15abd0c3376899a49439c0db2dbbf7d8",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/cryptography-50.0.1.dist-info/REQUESTED": {
@@ -36816,7 +36824,7 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/cryptography-50.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json": {
-    "sha256": "b6f8fcbdf1a54c376dff089c42d12ee4eaf2f25b8553b65f7790cc3124cefd72",
+    "sha256": "bf6ec2ff7d790403f184c99d96feef671d9d7a7a2719f5101304ad9239b2d0c5",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/h11/__init__.py": {
@@ -37724,11 +37732,11 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/cli/background.py": {
-    "sha256": "3dc718dedd8cc6fc75aa3ef09179e1bfe06d42dfe02b7ef4d1dbb33af0857b8b",
+    "sha256": "73ee7dff23645519aad6d672dec20c7d81aff007ddb118bd9d99801edb973a0a",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/cli/background_onboarding.py": {
-    "sha256": "1f4025077ee8a22307c9a85f3eafe1b4a7a8105e1860aafaaeec794479a35f51",
+    "sha256": "f59bacb26bb53fb9d780ed22735c148f78c88fe23a7327d717f7c30be4cc8245",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/cli/background_sources.py": {
@@ -37960,7 +37968,7 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/agent_host/advisory.py": {
-    "sha256": "bce70c5ac8b939e92f34286602904d40d61c13c0de26db0a2e20d2c22578ecad",
+    "sha256": "3cc1981a7460dd1a34acd53ec024b31ba2465a267331a4e83a9959b1d76e5250",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/agent_host/base.py": {
@@ -37996,7 +38004,7 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/background.py": {
-    "sha256": "20941ae6eb85dccdc7b4f113770c982b7f8df8313d27965b2828c37c31c3e229",
+    "sha256": "c9f44beabc9b4f4a05cbf065166e31fd721ae21b8430d48e5d6a93d67e844547",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/intent_workflow.py": {
@@ -38016,7 +38024,7 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/server.py": {
-    "sha256": "377f6ae4c399b6fc2ea6ec784fecec83c1963960414e38f3ac895871a5034d57",
+    "sha256": "63d6280ad980a0c667a1ce0e28a1715b314746b27f24be5c61ce0b6611140115",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/integrations/mcp_server/tools.py": {
@@ -38044,11 +38052,11 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background.py": {
-    "sha256": "5bd5c09116a55eaee9a18719892143e816a2c9b909f3831b13405ca4981990b8",
+    "sha256": "5c009df98c6a6a5022aba9942d7acc995d2010455252ee41685c9dfabd9f3eb9",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background_models.py": {
-    "sha256": "efee58127ede5a7d6dcae09d5e1fefe2f9344e61417d5f3397dd8a0c63533922",
+    "sha256": "5d19b258ba6952d411d14248c51996b02935d71755a1139e0444b2358b12d351",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/background_sources.py": {
@@ -38151,12 +38159,16 @@
     "sha256": "85cd854b5036722d20f6a7389620a71c6db7b97082a0371b8741bfed7a28fdc2",
     "executable": 0
   },
+  "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/scope_review.py": {
+    "sha256": "20ca249ef5f13ae97dc96305b0232e3d15d7a243bf5a92ec572891d12d91d37a",
+    "executable": 0
+  },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/setup_presentation.py": {
     "sha256": "154f6597f9c0befa62d6b43617e4351b6ea3e54cdf8f2c9c4e9f7660cf963c83",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/intent_workflow/source_refresh.py": {
-    "sha256": "09670e2654aeece26cdc8e9d257c5dc7e4e75f593f576b9d6c030ab1e8a78549",
+    "sha256": "4742ba7c012dbb57381cf4cdaff43b107053eb0e6a4c0f88ffedf0a62cdd1601",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering/mutations/__init__.py": {
@@ -38396,11 +38408,11 @@
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/METADATA": {
-    "sha256": "cd4033a7cab2d311aa9c2baab5ea81dede0157d6fd31f1861e81cfdacf2dafe5",
+    "sha256": "2c2a943d51a33224c8f5252f18e67b2ab2c782f8b4b228d514c09573e3852cff",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/RECORD": {
-    "sha256": "57995d19109ce125377ff524001241708ca53d7ef88ec8178c392d8aa49a1d83",
+    "sha256": "93e15571e60dfebf8f72a959e1c1be434dc5b084a6c4a94f8397b98030d5748a",
     "executable": 0
   },
   "runtime/macos-x86_64/python/lib/python3.12/site-packages/intent_engineering-0.1.0.dist-info/REQUESTED": {
@@ -48188,11 +48200,11 @@
     "executable": 1
   },
   "skills/intent-advisor/SKILL.md": {
-    "sha256": "cd6bad1553a8f115430406209c420847c46484200b0d933c7637e86244e79379",
+    "sha256": "24c4f2ffbfccc0a79ab9e5696267f83286056c75e058b46be82183eee0e1d33c",
     "executable": 0
   },
   "skills/intent-advisor/references/conversation-capture.md": {
-    "sha256": "2a82f4f16fc158c9f2d0c89fe4a92e3e77daf24fa47e7b74d8c8e56450479d64",
+    "sha256": "1deb60abadeaed98d278684702bfc627b53582285d63fd9d34d0b37a644b12f3",
     "executable": 0
   },
   "skills/intent-advisor/references/initial-reconciliation.md": {
@@ -48208,7 +48220,7 @@
     "executable": 0
   },
   "skills/intent-advisor/references/source-refresh.md": {
-    "sha256": "eb48979b4e3f4101d452c6dd311071766d3cd3c6f679d21c3601c1462417e7dd",
+    "sha256": "574fb29b283adce8a9922b78d8f2a33edeb952dc3218f78cf2894244a1a4d946",
     "executable": 0
   }
 }

@@ -4,6 +4,50 @@ Use after accepted setup, including an existing graph with no relevant source in
 first-use setup/deferral behavior intact. The working agent interprets the conversation and
 calls the public tools; hooks provide the reminder, not independent semantic extraction.
 
+## Establish the foundation once and check it every turn
+
+When `scope_review.state=capture`, save the first supported purpose as `PRODUCT_INTENT`
+in the setup chat or, after setup, the first working conversation that establishes it.
+Use the existing clear submission path before turning solutions into requirements.
+Capture who needs what and why. In that same submission include supported
+`DESIRED_OUTCOME` success criteria, `CONSTRAINT` boundaries and `PRINCIPLE` commitments.
+Keep this short. Cite each original authorized source revision on the corresponding node.
+Use exact authoritative words where available. Keep inferences visibly tentative.
+If a designated source is pending, wait for it before pinning a substitute. If the
+purpose is missing and would change the work, ask one focused question. Respect deferral.
+An unavailable foundation requires recovering access, never creating a replacement.
+
+Read `foundation`, `recent_decisions` and `pending_expansion` before recommending a
+direction. Compare the proposal and accumulated work with the current purpose, original
+success criteria and limits. Distinguish an intentional revision from drift. For each
+new adopted choice use a stable `DECISION` ID and one submission per decision turn.
+Explain the impact in `understanding`. Set the agent's `scope_effect` to:
+
+- `direct` for delivering the core outcome
+- `supporting` for necessary enabling work
+- `expansion` for an additional outcome or optional workflow
+- `displacement` for work that crowds out a priority without contradicting a commitment
+
+Do not count brainstorming, retries, implementation steps or imported requirements as new
+choices. If a proposal already puts the goal at risk, speak up before adoption. On
+`scope_alert`, name the goal, the cited decisions, what risks slipping and one smaller
+alternative. For example, “The sponsor needs a reviewed recommendation. Adding pilot
+execution and a validation dashboard could delay the review flow. I suggest deferring
+both until the review works end to end.” Ask only if a real priority choice remains.
+Avoid repeating a warning for a retry, a resolved tradeoff or an unchanged situation.
+Keep aligned work silent. Continue independent work.
+
+A contradiction or proposed rewrite takes precedence over counting. Preserve the current
+commitment. Submit a `conflicting` question with its exact IDs, existing and proposed
+evidence, concrete downstream impact and a recommendation. Show both wordings and ask
+whether to retain or revise. A newer document alone cannot resolve this. Wait for an
+unambiguous answer in that conversation. Use `retain_existing` without edits or
+`revise_intent` with the matching question reference and exact answer as `revision_quote`.
+Use an explicit replacement label from the answer or cited source. Recheck dependent
+requirements and flag any resulting discrepancies. Preserve unresolved disagreement.
+
+## Normal capture
+
 For each feature discussion, planning turn, answer or changed constraint:
 
 1. Read `intent_background_context(task, session_id)` and reuse the chat's prior answers and

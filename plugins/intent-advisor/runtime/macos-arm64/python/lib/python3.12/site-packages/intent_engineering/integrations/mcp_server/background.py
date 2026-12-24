@@ -175,7 +175,11 @@ def register_background_tools(server: MCPServer[Any], runtime: Runtime) -> None:
         )
     )
     def intent_background_context(task: str, session_id: str) -> dict[str, Any]:
-        """Read relevant intent, prior chat answers and pending data without a review gate."""
+        """Read relevant intent, prior answers, and scope_review before each project decision.
+
+        On capture, save the original problem and principles before feature details. Compare
+        proposed changes with the foundation, recent decisions and pending expansion.
+        Unavailable evidence cannot be replaced with a guess."""
         try:
             return service.context(task=task, session_id=session_id)
         except Exception:  # noqa: BLE001 - fixed public boundary
@@ -192,6 +196,10 @@ def register_background_tools(server: MCPServer[Any], runtime: Runtime) -> None:
     def intent_background_submit(draft: BackgroundSubmission) -> dict[str, Any]:
         """Record a chat question/answer or apply clear intent with evidence and ChangeSet history.
 
+        For a new adopted DECISION give scope_effect (direct, supporting, expansion or
+        displacement). Surface scope_alert in this chat before implementation. For a change
+        to a founding commitment, first ask a conflicting question citing its ID, impact
+        and alternative. Only revise on its explicit quoted revise_intent answer.
         This local maintenance path creates no approvals and leaves legacy proposals intact.
         User words are agent-reported statements; agent inferences remain inferred. Ask only
         consequential missing-meaning or conflict questions in the working chat, reusing answers.
