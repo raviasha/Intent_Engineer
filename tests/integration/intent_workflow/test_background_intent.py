@@ -219,10 +219,29 @@ def test_explicit_revision_preserves_identity_and_previous_evidence(runtime):
     service.submit(submission())
     prior = runtime.graph_store.load().nodes[0]
     new_text = "Allow encrypted cloud backups."
+    asked = service.submit(
+        submission(
+            turn_id="review",
+            graph_version=1,
+            nodes=[],
+            user_statement=new_text,
+            classification="conflicting",
+            relevant_node_ids=[prior.id],
+            conflict="Cloud backup would move data off the local device.",
+            question="Keep local-only storage or allow encrypted cloud backups?",
+        )
+    )
     service.submit(
         submission(
             turn_id="revision",
-            graph_version=1,
+            graph_version=2,
+            answers=[
+                {
+                    "question_ref": asked["evidence_ref"],
+                    "quote": new_text,
+                    "resolution": "revise_intent",
+                }
+            ],
             user_statement=new_text,
             nodes=[
                 {
@@ -241,6 +260,8 @@ def test_explicit_revision_preserves_identity_and_previous_evidence(runtime):
     assert updated.id == prior.id
     assert set(prior.evidence_refs) < set(updated.evidence_refs)
     assert len(runtime.graph_store.history(prior.id)) == 2
+    root = service.context(task="billing", session_id="other")["scope_review"]["foundation"][0]
+    assert root["label"] == prior.label and root["current_label"] == new_text
 
 
 def test_conflict_keeps_existing_position_and_asks_specific_question(runtime):
