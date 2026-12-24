@@ -34,6 +34,18 @@ code and flag evidence-backed gaps. Requirements-to-code tracing is included thr
 [initial reconciliation workflow](references/initial-reconciliation.md); test-to-code tracing
 remains deferred. A link alone does not prove semantic coverage.
 
+## Protect the project foundation
+
+After setup is accepted, use [conversation capture](references/conversation-capture.md)
+from the first clear statement of purpose, before designing features. Check `scope_review`
+on every planning or decision turn, including in a new chat. Read the founding commitments
+even if task search finds no match. Apply current wording and retain original wording.
+Compare the combined effect of recent choices, submit `scope_effect` for new decisions and
+raise `scope_alert` in the working chat before implementation. A conflict takes priority.
+Never silently revise the foundation during source refresh, monitoring or development.
+For a user asking to see the foundation, show its wording, revisions and citations from
+context or `intent background --project . --foundation`.
+
 ## First use: offer source-connected setup in a separate chat
 
 When no active graph exists, briefly offer: “Create the intent graph in a separate chat,
@@ -101,6 +113,11 @@ Selected authoritative material governs downstream intent and requirements. When
 sources disagree, show both positions with evidence and a recommended resolution; the user
 decides. Timestamps or leadership titles alone do not resolve disagreement. Apply their
 recorded decision locally, preserving both source positions; do not edit the sources.
+
+Before requirements capture, use the designated raw source text to establish the foundation
+as described in [conversation capture](references/conversation-capture.md). If the user
+chose chat alone, use verified opening user words. Never treat the setup handoff as evidence
+of their wording. Summarize the commitments and their sources at the graph-capture milestone.
 
 After capturing initial intent and requirements, follow
 [initial reconciliation](references/initial-reconciliation.md) in the setup chat. Compare

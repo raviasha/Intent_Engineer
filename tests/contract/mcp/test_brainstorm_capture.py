@@ -162,3 +162,54 @@ async def test_brainstorm_captures_clear_need_then_clarifies_and_reuses_answer(t
         assert runtime.intent_proposals.list() == ()
     finally:
         runtime.close()
+
+
+@pytest.mark.anyio
+async def test_source_foundation_and_cumulative_alert_across_mcp_sessions(tmp_path):
+    from tests.integration.intent_workflow.test_scope_review import decision
+
+    initialize_project(tmp_path)
+    runtime = load_runtime(tmp_path)
+    server = build_server(McpReadServices(runtime), background=True)
+
+    async def call(name, **arguments):
+        result = await server.call_tool(name, arguments)
+        assert not result.is_error, result
+        return result.structured_content
+
+    try:
+        locator = "https://notion.so/privacy"
+        raw = {
+            "provider": "notion",
+            "object_id": "workspace:privacy",
+            "version": "1",
+            "author": "notion:owner",
+            "locator": locator,
+            "observed_at": "2026-11-09T00:00:00Z",
+            "content": "Keep all project data local.",
+        }
+        source = await call("intent_background_capture_source", draft=raw)
+        draft = submission(user_statement="Use the policy page.").model_dump(mode="json")
+        draft["nodes"][0]["evidence_refs"] = [source["evidence_ref"]]
+        await call("intent_background_submit", draft=draft)
+        replacement = {**raw, "version": "2", "content": "Upload the data."}
+        changed = await call("intent_background_capture_source", draft=replacement)
+        draft.update(turn_id="refresh", graph_version=1)
+        draft["nodes"][0].update(
+            label=replacement["content"],
+            revision_quote=replacement["content"],
+            evidence_refs=[changed["evidence_ref"]],
+        )
+        with pytest.raises(ToolError):
+            await server.call_tool("intent_background_submit", {"draft": draft})
+        view = await call("intent_background_context", task="report", session_id="elsewhere")
+        original = view["scope_review"]["foundation"][0]
+        assert original["sources"] == [{"provider": "notion", "locator": locator, "version": "1"}]
+        assert original["current_label"] == raw["content"]
+        for i in (1, 2):
+            result = await call(
+                "intent_background_submit", draft=decision(i).model_dump(mode="json")
+            )
+        assert result["scope_alert"]["reason"] == "cumulative_expansion"
+    finally:
+        runtime.close()

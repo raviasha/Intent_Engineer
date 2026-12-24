@@ -200,6 +200,23 @@ existing disputed positions and old pending proposals are preserved. A conversat
 conflict can be resolved by the answer to that question, with an auditable ChangeSet and
 without a second approval prompt. Cross-author disputes remain separate positions.
 
+### Inspect the project foundation
+
+After setup, the working agent captures the original purpose from designated sources or
+the opening discussion. Run `intent background --project . --foundation` to see the
+original and current commitments, citations and source versions. The view is derived
+from project history. No separate document needs to stay in sync. The first product
+intent batch, its constraints and desired outcomes, and enduring principles remain
+visible across chats. Revisions through background capture require a specific conflict
+question and a quoted decision. Keep external documents under their owners' control.
+
+The working agent compares each choice with the foundation and labels new decisions.
+Two separate expansions trigger a warning, even across chats with necessary work in
+between. A displacement triggers one immediately. A warning or a reviewed foundation revision starts a new count.
+These are prompts to review priorities. The agent interprets meaning, so the check
+depends on active host guidance and recorded decisions. It cannot observe unsent
+ideas or reconstruct missing decisions from an hourly source check.
+
 The optional governed workflow still uses independently authenticated local review for
 its legacy proposals and publication. See the plugin's
 [governed workflow reference](plugins/intent-advisor/skills/intent-advisor/references/reviewed-workflow.md).

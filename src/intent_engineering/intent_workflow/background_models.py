@@ -50,6 +50,7 @@ class BackgroundSubmission(BackgroundModel):
     user_statement: Annotated[str, Field(min_length=1, max_length=16384)]
     classification: Literal["unrelated", "aligned", "needs_clarification", "conflicting", "clear"]
     understanding: Text
+    scope_effect: Literal["direct", "supporting", "expansion", "displacement"] | None = None
     relevant_node_ids: Annotated[tuple[Identity, ...], Field(max_length=64)] = ()
     evidence_refs: Annotated[tuple[Identity, ...], Field(max_length=64)] = ()
     question: Text | None = None
@@ -60,6 +61,8 @@ class BackgroundSubmission(BackgroundModel):
 
     @model_validator(mode="after")
     def check_shape(self) -> "BackgroundSubmission":
+        if self.scope_effect and not any(n.type == NodeType.DECISION for n in self.nodes):
+            raise ValueError("scope effect requires a decision")
         questioning = self.classification in {"needs_clarification", "conflicting"}
         if questioning != bool(self.question):
             raise ValueError("only consequential clarification may ask a question")

@@ -20,11 +20,16 @@ def background_command(
     task: str | None = typer.Option(None, "--task"),
     session_id: str | None = typer.Option(None, "--session-id"),
     submission: str | None = typer.Option(None, "--submission"),
+    foundation: bool = typer.Option(False, "--foundation"),
     submission_schema: bool = typer.Option(False, "--submission-schema"),
 ) -> None:
     """Read relevant context or maintain clear intent from a bounded conversation draft."""
     runtime = None
     try:
+        if foundation:
+            if submission is not None or submission_schema or task or session_id:
+                raise ValueError("foundation is read only")
+            task, session_id = "Project foundation", "foundation-view"
         if submission_schema:
             result = BackgroundSubmission.model_json_schema()
         elif submission is not None:
@@ -60,6 +65,12 @@ def background_command(
                 result = {
                     "graph_version": 0,
                     "context": {},
+                    "scope_review": {
+                        "state": "capture",
+                        "foundation": [],
+                        "recent_decisions": [],
+                        "pending_expansion": [],
+                    },
                     "questions": [],
                     "answers": [],
                     "disagreements": [],
@@ -70,6 +81,11 @@ def background_command(
             else:
                 runtime = load_runtime(project)
                 result = BackgroundIntentService(runtime).context(task=task, session_id=session_id)
+        if foundation:
+            review = result["scope_review"]
+            result = {"state": review["state"], "foundation": review["foundation"]}
+            typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+            return
         typer.echo(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     except Exception as error:
         # No source text or private evidence from validation exceptions reaches the terminal.
