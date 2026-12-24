@@ -225,8 +225,8 @@ class _WriteRuntime:
             self.issue["updated"] = "2026-08-20T13:00:00Z"
             fields = self.issue["fields"]
             assert type(fields) is dict
-            for field in ("summary", "description", "status"):
-                fields[field] = arguments[field]
+            for field_name in ("summary", "description", "status"):
+                fields[field_name] = arguments[field_name]
             return {"updated": "2026-08-20T13:00:00Z"}
         raise AssertionError(name)
 
