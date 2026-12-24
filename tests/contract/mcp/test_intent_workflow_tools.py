@@ -594,11 +594,13 @@ async def test_workflow_registration_is_optional_additive_and_has_truthful_annot
         "request_evidence_ref",
         "draft",
     }
-    assert advisory_schema["properties"]["conversation_ref"] == {
+    # MCP 2.4 can omit generated display titles. Keep the validation contract exact.
+    conversation_schema = dict(advisory_schema["properties"]["conversation_ref"])
+    assert conversation_schema.pop("title", "Conversation Ref") == "Conversation Ref"
+    assert conversation_schema == {
         "maxLength": 210,
         "minLength": 210,
         "pattern": r"^codex-prompt:v1:[0-9a-f]{64}:[0-9a-f]{64}:[0-9a-f]{64}$",
-        "title": "Conversation Ref",
         "type": "string",
     }
     assert "actor" not in advisory_schema["properties"]
